@@ -1,0 +1,68 @@
+{
+  "emails": [
+    {
+      "email": "sarah.chen@sequoia.vc",
+      "name": "Sarah Chen",
+      "subject": "Investment Opportunity Discussion",
+      "body": "Hi,\n\nI came across your company and I'm impressed with your growth metrics. We at Sequoia are actively investing in companies at your stage.\n\nWould love to schedule a call to discuss a potential investment. We typically lead Series A rounds in the $5-15M range.\n\nBest,\nSarah",
+      "timestamp": "2024-01-15T10:30:00Z",
+      "direction": "inbound"
+    },
+    {
+      "email": "mike.johnson@techrecruit.io",
+      "name": "Mike Johnson",
+      "subject": "Senior Engineer Position - Perfect Match",
+      "body": "Hello,\n\nI'm reaching out regarding an exciting job opportunity. We're hiring senior engineers for a well-funded startup.\n\nThe position offers competitive salary and equity. Would you be interested in learning more?\n\nRegards,\nMike",
+      "timestamp": "2024-01-14T14:22:00Z",
+      "direction": "inbound"
+    },
+    {
+      "email": "alex.rivera@cloudservices.com",
+      "name": "Alex Rivera",
+      "subject": "Cloud Infrastructure Services",
+      "body": "Hi there,\n\nI wanted to introduce our cloud infrastructure services. We offer enterprise-grade solutions at competitive pricing.\n\nOur service includes 24/7 support and 99.99% uptime guarantee. Would you like to see a demo?\n\nBest,\nAlex",
+      "timestamp": "2024-01-13T09:15:00Z",
+      "direction": "inbound"
+    },
+    {
+      "email": "emma.watson@startupx.io",
+      "name": "Emma Watson",
+      "subject": "Collaboration Opportunity",
+      "body": "Hey!\n\nI'm the co-founder of StartupX. We're building an AI-powered analytics platform and just closed our seed round.\n\nI noticed we're in similar spaces and thought there might be some interesting collaboration opportunities. Would love to connect!\n\nCheers,\nEmma",
+      "timestamp": "2024-01-12T16:45:00Z",
+      "direction": "inbound"
+    },
+    {
+      "email": "david.kim@accel.com",
+      "name": "David Kim",
+      "subject": "Following up on our conversation",
+      "body": "Hi,\n\nGreat meeting you at the conference last week. As I mentioned, our fund is actively looking to invest in companies like yours.\n\nI've shared your deck with our investment committee. They're interested in learning more about your funding plans.\n\nLet's schedule a follow-up call.\n\nBest,\nDavid",
+      "timestamp": "2024-01-11T11:00:00Z",
+      "direction": "inbound"
+    },
+    {
+      "email": "lisa.park@hrtech.co",
+      "name": "Lisa Park",
+      "subject": "HR Software Demo Request",
+      "body": "Hello,\n\nI represent HRTech, a leading provider of HR management solutions. We offer comprehensive services including payroll, benefits, and recruiting tools.\n\nMany companies your size have seen 40% efficiency gains with our platform. Can I schedule a quick demo?\n\nThanks,\nLisa",
+      "timestamp": "2024-01-10T13:30:00Z",
+      "direction": "inbound"
+    },
+    {
+      "email": "sarah.chen@sequoia.vc",
+      "name": "Sarah Chen",
+      "subject": "Re: Investment Opportunity Discussion",
+      "body": "Thanks for sending over the additional materials. The portfolio company feedback has been positive.\n\nOur partners would like to meet next week. Are you available Tuesday or Wednesday?\n\nBest,\nSarah",
+      "timestamp": "2024-01-18T09:00:00Z",
+      "direction": "inbound"
+    },
+    {
+      "email": "john.smith@randomcompany.com",
+      "name": "John Smith",
+      "subject": "Quick question",
+      "body": "Hi,\n\nI saw your post on LinkedIn and had a quick question about your product. How does it compare to alternatives in the market?\n\nThanks,\nJohn",
+      "timestamp": "2024-01-09T15:20:00Z",
+      "direction": "inbound"
+    }
+  ]
+}

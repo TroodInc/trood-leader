@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: trood
+      POSTGRES_PASSWORD: trood
+      POSTGRES_DB: trood_leader
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - postgres
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://trood:trood@postgres:5432/trood_leader
+      EMBEDDING_API_URL: ${EMBEDDING_API_URL}
+      EMBEDDING_VERSION: ${EMBEDDING_VERSION}
+      EMAILOCTOPUS_API_KEY: ${EMAILOCTOPUS_API_KEY}
+      EMAILOCTOPUS_LIST_ID: ${EMAILOCTOPUS_LIST_ID}
+      PORT: 3000
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+volumes:
+  postgres_data:

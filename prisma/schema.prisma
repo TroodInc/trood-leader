@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Source {
+  email
+  linkedin
+}
+
+enum Direction {
+  inbound
+  outbound
+}
+
+enum ClassificationLabel {
+  investor
+  founder
+  vendor
+  recruiter
+  other
+}
+
+enum OctopusStatus {
+  not_sent
+  added_to_list
+  sent
+}
+
+model Contact {
+  id         String   @id @default(uuid())
+  email      String   @unique
+  firstName  String?  @map("first_name")
+  lastName   String?  @map("last_name")
+  fullName   String?  @map("full_name")
+  domain     String?
+  source     Source
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  messages       Message[]
+  embeddings     Embedding[]
+  classifications Classification[]
+  outreachState  OutreachState?
+
+  @@map("contacts")
+}
+
+model Message {
+  id        String    @id @default(uuid())
+  contactId String    @map("contact_id")
+  direction Direction
+  subject   String?
+  body      String?
+  timestamp DateTime
+
+  contact Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@map("messages")
+}
+
+model Embedding {
+  id        String   @id @default(uuid())
+  contactId String   @map("contact_id")
+  vector    Float[]
+  version   String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  contact Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@map("embeddings")
+}
+
+model Classification {
+  id         String             @id @default(uuid())
+  contactId  String             @map("contact_id")
+  label      ClassificationLabel
+  confidence Float
+  createdAt  DateTime           @default(now()) @map("created_at")
+
+  contact Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@map("classifications")
+}
+
+model OutreachState {
+  contactId      String        @id @map("contact_id")
+  octopusStatus  OctopusStatus @default(not_sent) @map("octopus_status")
+  replied        Boolean       @default(false)
+  repliedAt      DateTime?     @map("replied_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+
+  contact Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@map("outreach_states")
+}
