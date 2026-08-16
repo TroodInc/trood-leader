@@ -5,7 +5,7 @@ local API with a working database and embedding server in a few minutes.
 
 ## Prerequisites
 
-- **Node.js 20+** (the Dockerfile targets `node:20`)
+- **Node.js 20+** (the Dockerfile targets `node:20`, Debian-based)
 - **Docker + Docker Compose** (for the Postgres + API containers)
 - **npm** (ships with Node)
 
@@ -27,20 +27,17 @@ to run it locally (see step 4):
 
 ## 2. Configure environment
 
-Copy the template and fill the four service values:
+Copy the template and fill in the required values:
 
 ```bash
 cp .env.example .env
 ```
 
-`DATABASE_URL` in `.env.example` points at the Postgres service declared in
-`docker-compose.yml`, which is correct inside the Docker Compose network. For
-host-side commands such as `npm run dev`, `npm run prisma:migrate`, or
-`npm run prisma:push`, use `localhost` instead:
-
-```bash
-DATABASE_URL=postgresql://trood:trood@localhost:5432/trood_leader
-```
+`DATABASE_URL` in `.env.example` uses `localhost`, which works for host-side
+commands (`npm run dev`, `npm run prisma:migrate`, `npm run prisma:push`) and
+the hybrid workflow (Postgres in Docker, API on host). When you run the full
+stack with `docker compose up`, `docker-compose.yml` overrides this to the
+internal `postgres` hostname automatically.
 
 Values you must set before `/import` or `/export` endpoints work:
 
@@ -62,10 +59,14 @@ docker compose up --build
 
 The API listens on `http://localhost:3000`. Postgres listens on
 `localhost:5432` with user/password/database `trood/trood/trood_leader`
-(matches `docker-compose.yml`).
+(matches `docker-compose.yml`). The container runs `prisma migrate deploy` on
+startup, so tables are created automatically.
 
-Docker Compose does not apply Prisma migrations automatically. On a fresh
-database, run step 4 once before using API endpoints.
+**Important:** When running the API in Docker, set `EMBEDDING_API_URL` in your
+`.env` to `http://host.docker.internal:3001` (not `localhost`) so the
+container can reach the embedding server on your host machine.
+
+### Hybrid mode (Postgres in Docker, API on host)
 
 If you want to run the API outside Docker while keeping Postgres in Docker:
 
@@ -74,13 +75,16 @@ docker compose up -d postgres
 npm run dev          # ts-node-dev, reloads on save
 ```
 
-Before running `npm run dev` on your host, make sure `DATABASE_URL` uses
-`localhost` as shown in step 2, not the Docker-only `postgres` hostname.
+The `.env.example` already uses `localhost` for `DATABASE_URL`, which is
+correct for this workflow. In hybrid mode, `EMBEDDING_API_URL` can use
+`localhost:3001` since both services run on the host.
 
-## 4. Run migrations
+## 4. Run migrations (hybrid mode only)
 
-Prisma generates the client and applies migrations. These commands run on your
-host, so make sure `DATABASE_URL` uses `localhost` as shown in step 2:
+If you ran the full `docker compose up --build`, migrations are already
+applied — skip to step 5.
+
+For hybrid mode (Postgres in Docker, API on host), run migrations manually:
 
 ```bash
 npm run prisma:generate   # prisma generate
@@ -131,11 +135,13 @@ creates the database from `POSTGRES_DB` on first start. If you ran Postgres
 without it, either `docker compose down -v` to reset the volume or
 `createdb -U trood trood_leader` manually.
 
-**`npm run prisma:migrate` fails with `getaddrinfo ENOTFOUND postgres`.** You
-are running Prisma on your host while `DATABASE_URL` still points at the
-Docker-only `postgres` hostname. Use
-`postgresql://trood:trood@localhost:5432/trood_leader`, start Postgres with
-`docker compose up -d postgres`, then re-run the migrate command.
+**`getaddrinfo ENOTFOUND postgres` (immediate crash).** Prisma commands or
+`npm run dev` crash immediately with this error when `DATABASE_URL` uses the
+Docker-only `postgres` hostname but you're running on the host. The
+`.env.example` now defaults to `localhost`, but if you copied an older
+example, update your `.env` to use
+`postgresql://trood:trood@localhost:5432/trood_leader`, then re-run the
+command.
 
 **Port 3000 or 3001 already in use.** The API uses `PORT` from `.env`
 (default 3000); the embedding server hard-codes 3001. Free the port or
